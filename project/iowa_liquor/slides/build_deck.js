@@ -24,7 +24,7 @@ const HEX = THEME.colors;
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";                              // 13.33 x 7.5 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "Who pays when Iowa's liquor costs change?";
+pres.title = "Is Iowa's 50% liquor markup the right price?";
 pres.subject = "MGT 634 final project";
 const C = pres.SchemeColor;
 const W = 13.333, M = 0.6;                                // slide width, side margin
@@ -84,29 +84,33 @@ const CHART_TXT = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
                     catAxisLabelFontSize: 12, valAxisLabelFontSize: 11, dataLabelFontSize: 12, dataLabelColor: HEX.dk1 };
 
 // =====================================================================================================
+// Storyline (v3, after review 3): the approved question "Is Iowa's 50% markup the right price?"
+// One idea per slide, plain words on the slide, method detail in the speaker notes and the appendix.
+// Suggested split (not yet agreed): Laila 1-3, Ray 4-5, Michal 6-7, Sean 8-10, Nick 11-14.
+const P = (name) => "Suggested presenter: " + name + ". ";
 section("Question");
 // 1. title
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: sectionNow });
-  badge(s, M, 1.2, "1.5×", 1.1, C.accent1, 26);
-  s.addText("Who pays when Iowa's liquor costs change?", { x: M, y: 2.55, w: 11.5, h: 1.3, fontFace: THEME.headFontFace, fontSize: 44, bold: true, color: C.background1, margin: 0, isTextBox: true });
-  s.addText("Tariff pass-through, demand and a minimum price in a state liquor monopoly",
+  badge(s, M, 1.2, "50%", 1.1, C.accent1, 24);
+  s.addText("Is Iowa's 50% liquor markup the right price?", { x: M, y: 2.55, w: 12, h: 1.3, fontFace: THEME.headFontFace, fontSize: 44, bold: true, color: C.background1, margin: 0, isTextBox: true });
+  s.addText("What two tariffs, 2,800 price changes and a minimum-price bill tell us",
             { x: M, y: 3.85, w: 11.5, h: 0.6, fontSize: 22, color: C.accent1, margin: 0, isTextBox: true });
   s.addText("Michal Kozuchowski, Laila Lapins, Ray Chang, Sean Weller, Nick Giamalis",
             { x: M, y: 5.75, w: 11.5, h: 0.45, fontSize: 18, color: C.background1, margin: 0, isTextBox: true });
   s.addText("MGT 634 Empirical Strategy with AI  |  Final project  |  December 2026",
             { x: M, y: 6.3, w: 11.5, h: 0.4, fontSize: 14, color: C.background2, margin: 0, isTextBox: true });
-  s.addNotes("Suggested presenter: Laila Lapins. " + "Opening (about 30 seconds). Iowa is one of 17 control states: the state itself is the only wholesaler of spirits. " +
-             "We ask who pays when costs change, using tariffs as natural experiments, and what that means for a minimum-price bill.");
+  s.addNotes(P("Laila Lapins") + "Opening, about 30 seconds. Iowa is one of 17 'control' states: the state itself is the only wholesaler of liquor, " +
+             "and by law it sells every bottle at the supplier's price plus 50%. We ask whether 50% is the right number, and right for what: revenue, drinking, or buyers.");
 }
-// 2. setting + questions
+// 2. setting + question
 {
-  const s = content("Iowa buys every bottle and resells it to stores at 1.5× cost");
-  const boxes = [["Suppliers", "Diageo, Sazerac, Pernod, Bacardi...\nset their price c"],
-                 ["Iowa ABD (the state)", "sole wholesaler\nprice = 1.5 × c, same statewide"],
-                 ["~2,200 stores", "groceries, liquor and convenience stores; set their own shelf markup"],
+  const s = content("Iowa buys every bottle and resells it to stores at cost + 50%");
+  const boxes = [["Suppliers", "Diageo, Sazerac, Pernod, Bacardi...\nset their price"],
+                 ["Iowa (the state)", "only wholesaler\nprice = supplier price + 50%, same in every town"],
+                 ["~2,200 stores", "groceries, liquor and convenience stores add their own markup"],
                  ["Drinkers", "~22M liters a year"]];
-  const bw = 2.75, gap = 0.37, y = 1.65;
+  const bw = 2.75, gap = 0.37, y = 1.6;
   boxes.forEach(([h, b], i) => {
     const x = M + i * (bw + gap);
     const fill = i === 1 ? C.accent1 : C.background2, tc = i === 1 ? C.background1 : C.text1;
@@ -115,156 +119,189 @@ section("Question");
               { x: x + 0.15, y: y + 0.1, w: bw - 0.3, h: 1.35, color: tc, valign: "middle", margin: 0, isTextBox: true });
     if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw + 0.05, y: y + 0.6, w: gap - 0.1, h: 0.35, fill: { color: C.accent5 }, line: { color: C.accent5 }, objectName: "arrow " + i });
   });
-  s.addText("Two decisions for Iowa's legislature and its Alcoholic Beverages Division", { x: M, y: 3.6, w: 12, h: 0.45, fontSize: 18, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  badge(s, M, 4.25, "1");
-  s.addText([{ text: "When costs rise, who pays: suppliers, the state or drinkers? ", options: { bold: true } },
-             { text: "Two tariff shocks hit imported spirits: 25% in 2019 and 10–15% in 2025–26. Because the markup is a percentage, Iowa multiplies any cost increase that reaches it." }],
-            { x: M + 0.65, y: 4.18, w: 11.4, h: 1.0, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true });
-  badge(s, M, 5.25, "2");
-  s.addText([{ text: "Should Iowa set a minimum price per unit of alcohol? ", options: { bold: true } },
-             { text: "Bill HF 830 (2025) would price every bottle at 1.5 × max(supplier price, $0.50 per 18 ml of alcohol). What happens to drinking, revenue, and who gets the money?" }],
-            { x: M + 0.65, y: 5.18, w: 11.4, h: 1.0, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true });
-  s.addNotes("Suggested presenter: Laila Lapins. " + "Iowa Code 123.24: state price = supplier cost plus 50%, uniform across the state. " +
-             "The state does not set shelf prices; stores add their own markup. Our data are the state's sales to stores, which is exactly the level the state controls.");
+  s.addText("Our question: is 50% the right markup?", { x: M, y: 3.5, w: 12, h: 0.45, fontSize: 20, bold: true, color: C.text2, margin: 0, isTextBox: true });
+  const qs = [["Right for revenue?", "Would a higher or lower markup bring in more money? ($139M a year today)"],
+              ["Right for drinking?", "Could the same money be raised in a way that cuts drinking? A 2025 bill (HF 830) proposes a minimum price"],
+              ["Right when costs change?", "Tariffs raised suppliers' costs in 2019 and 2025. With a percentage markup, Iowa multiplies any cost increase"]];
+  const cw = (W - 2 * M - 2 * 0.3) / 3;
+  qs.forEach(([h1, b1], i) => card(s, M + i * (cw + 0.3), 4.1, cw, 1.55, h1, b1));
+  s.addText("Since our proposal: the detailed substitution model failed (slide 10), so we answer with simple markup arithmetic plus ranges, and we added the tariffs to measure how buyers react to price.",
+            { x: M, y: 5.95, w: W - 2 * M, h: 0.6, fontSize: 12, italic: true, color: C.accent5, margin: 0, isTextBox: true });
+  s.addNotes(P("Laila Lapins") + "Iowa Code 123.24: the state price is the supplier's price plus a markup of up to 50%, the same for every store. " +
+             "The state does not set shelf prices; stores add their own markup. Our data are the state's sales to stores, exactly the level the state controls. " +
+             "What changed since the Nov 17 proposal: we planned to estimate the revenue-maximizing markup from a full substitution model; that model could not be identified, " +
+             "so the answer uses the textbook markup rule (slide 9) and simulations shown as ranges.");
 }
 // 3. answer up front
 {
-  const s = content("The answer up front: suppliers decide who pays");
-  const cw = 3.85, g = 0.38, y = 1.6, h = 2.6;
-  statCard(s, M, y, cw, h, "45%", "of the 2019 tariff reached Iowa's supplier price, which Iowa then marked up by 50%");
-  statCard(s, M + cw + g, y, cw, h, "≈ 0%", "of the 2025–26 tariffs reached Iowa prices. Suppliers absorbed them", C.accent3);
-  statCard(s, M + 2 * (cw + g), y, cw, h, "$27–53M", "a year to suppliers under HF 830, if they raise their price up to the floor (as the formula allows)", C.accent2, 40);
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 4.6, w: W - 2 * M, h: 1.75, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "recommendation" });
-  s.addText([{ text: "Recommendation  ", options: { bold: true, color: C.accent1, fontSize: 18 } },
-             { text: "If Iowa wants less heavy drinking, charge the markup per liter of alcohol instead of per dollar. " +
-                     "At the same state revenue, pure alcohol falls 1–7%, and there is no floor for suppliers to price up to.", options: { color: C.background1, fontSize: 17 } }],
-            { x: M + 0.3, y: 4.75, w: W - 2 * M - 0.6, h: 1.45, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("Suggested presenter: Laila Lapins. " + "Three numbers to remember. Sources: output/customs_passthrough.md (45%), output/tariff2025_results.md (about 0), " +
-             "output/counterfactuals.md (A2 supplier gain $27-53M at elasticity -0.63). Recommendation from 09 policy B.");
+  const s = content("The answer up front");
+  const cw = 3.85, g = 0.38, y = 1.45, h = 2.75;
+  statCard(s, M, y, cw, h, "Below", "the revenue-maximizing markup. Buyers barely react to price, so each extra 10 points of markup would add about $26M a year", C.accent2, 40);
+  statCard(s, M + cw + g, y, cw, h, "$27–53M", "a year would go to suppliers, not the state, under the minimum-price bill as written", C.accent2, 40);
+  statCard(s, M + 2 * (cw + g), y, cw, h, "45% → 0%", "of tariff costs reached Iowa: about half in 2019, none in 2025. Suppliers decided", C.accent3, 40);
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 4.55, w: W - 2 * M, h: 1.95, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "recommendation" });
+  s.addText([{ text: "So: 50% is a choice to keep liquor cheap, not a revenue maximum.  ", options: { bold: true, color: C.accent1, fontSize: 18, breakLine: true } },
+             { text: "If Iowa wants less drinking at the same revenue, it can tilt the markup toward strong, cheap liquor. The state agency can already do that " +
+                     "within a 50% average under current law. The price: buyers of the cheapest bottles pay about $36M a year more.", options: { color: C.background1, fontSize: 16 } }],
+            { x: M + 0.3, y: 4.65, w: W - 2 * M - 0.6, h: 1.75, valign: "middle", margin: 0, isTextBox: true });
+  s.addNotes(P("Laila Lapins") + "Three numbers to remember. (1) Markup rule: a 50% markup maximizes revenue only if a 1% price rise cuts sales 3%; our estimates are 0.2-0.9% " +
+             "(output/markup_policy.md; +$26M at 60% in the central case, range $21-27M). (2) HF 830 with suppliers pricing up to the floor: $27-53M to suppliers " +
+             "(output/counterfactuals.md, elasticity -0.63). (3) Pass-through 45% in 2019 (output/customs_passthrough.md), about 0 in 2025 (output/tariff2025_results.md). " +
+             "Legal basis: Iowa Code 123.24(2)(b) lets the agency raise markups on selected kinds of liquor if the average return stays within 50%.");
 }
-// 4. data + identification
+// 4. data + methods
 section("Data and methods");
 {
   const s = content("Data: every bottle Iowa sold to stores, 2018–2026");
-  const cw = 2.85, g = 0.3, y = 1.6, h = 1.55;
-  // descriptives.md: bottles 2018-2026 sum = 261.6M; items.parquet 12,374; state margin 2025 = $141.7M; order lines ~2.5M/yr
-  statCard(s, M, y, cw, h, "262M", "bottles in 22M order lines", C.accent2, 30);
-  statCard(s, M + (cw + g), y, cw, h, "12,374", "products (item × bottle size)", C.accent2, 30);
-  statCard(s, M, y + h + g, cw, h, "$142M", "state margin in 2025", C.accent2, 30);
-  statCard(s, M + (cw + g), y + h + g, cw, h, "+2 sources", "price list; Census customs", C.accent2, 30);
+  const cw = 2.85, g = 0.3, y = 1.55, h = 1.45;
+  // descriptives.md: bottles 2018-2026 = 261.6M; items.parquet 12,374; state margin 2025 = $141.7M
+  statCard(s, M, y, cw, h, "262M", "bottles in 22M orders", C.accent2, 30);
+  statCard(s, M + (cw + g), y, cw, h, "12,374", "products (brand × bottle size)", C.accent2, 30);
+  statCard(s, M, y + h + g, cw, h, "Same price", "in every store, every town", C.accent2, 28);
+  statCard(s, M + (cw + g), y + h + g, cw, h, "3%", "of products change price in a month", C.accent2, 30);
   const x2 = M + 2 * (cw + g) + 0.25;
-  s.addText("Data work that changed the answers", { x: x2, y: 1.6, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  bullets(s, ["The portal repeats order lines: about 0.5M duplicates a year in 2020–22 and 518k in 2025. Removing them shrinks the \"COVID spike\" from +34% to +11%",
-              "Prices are uniform statewide (0.03% of item-days differ), so there is no geographic price variation",
-              "Prices change rarely (about 3% of items a month), so we identify effects from changes over time and tariff shocks",
-              "Each brand coded to its country of origin, so tariff exposure is by product, not by category"],
-          x2, 2.1, W - x2 - M, 3.2, 14);
-  const ms = [["DiD / event studies", "2 tariffs, own price changes"], ["IV / 2SLS", "nested logit instruments"],
-              ["Logit demand", "Berry inversion, elasticities"], ["Policy simulation", "HF 830, alcohol markup"]];
+  s.addText("Why this is hard, and what we did", { x: x2, y: 1.55, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
+  bullets(s, ["Prices don't differ across stores and rarely move, so we can't just compare places",
+              "And when suppliers raise prices, it may be because demand is strong, which hides how much buyers really react",
+              "So we look for price changes that come from outside Iowa: two rounds of tariffs on imported spirits",
+              "Cleaning mattered: the state portal repeats about 0.5M orders a year; removing them shrinks the \"COVID spike\" from +34% to +11%"],
+          x2, 2.05, W - x2 - M, 3.1, 14);
+  const ms = [["Before vs after, tariffed vs not", "difference-in-differences"], ["Tariff as a price shock", "instrumental variables"],
+              ["Choice among 5,000 bottles", "logit demand"], ["What-if policies", "simulation"]];
   const mw = (W - 2 * M - 3 * 0.25) / 4;
   ms.forEach(([h1, b1], i) => {
     const x = M + i * (mw + 0.25);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.3, w: mw, h: 1.15, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "method " + h1 });
-    s.addText([{ text: h1, options: { bold: true, color: C.accent1, fontSize: 15, breakLine: true } }, { text: b1, options: { color: C.background1, fontSize: 13 } }],
+    s.addText([{ text: h1, options: { bold: true, color: C.accent1, fontSize: 14, breakLine: true } }, { text: b1, options: { color: C.background1, fontSize: 12 } }],
               { x: x + 0.2, y: 5.35, w: mw - 0.4, h: 1.05, valign: "middle", margin: 0, isTextBox: true });
   });
-  s.addNotes("Suggested presenter: Ray Chang. " + "Source: Iowa Liquor Sales (Iowa Dept. of Revenue, open data), one file per year, about 550 MB each; built with DuckDB. " +
-             "Duplicates: exact copies of order lines (before Jul 2025 invoice_id is unique per line, so an exact copy can't be a real order). " +
-             "Methods are all from the second half of the course: event studies (class 14), IV (class 15), logit/nested logit (classes 18-20).");
+  s.addNotes(P("Ray Chang") + "Source: Iowa Liquor Sales (Iowa Dept. of Revenue open data), one file a year of about 550 MB, built with DuckDB. Duplicates are exact copies of order lines " +
+             "(before Jul 2025 the invoice id is unique per line, so an exact copy can't be a real order). 0.03% of item-days show a price that differs across stores. " +
+             "Methods are from the second half of the course: event studies (class 14), IV (class 15), logit demand (classes 18-20).");
 }
-// 5. 2019 event study
+// 5. 2019 tariff
 section("Tariffs");
 {
-  const s = content("2019: a 25% tariff raised Iowa prices 5%, and they stayed up");
-  s.addImage({ path: FIG("fig_tariff2019_event_study.png"), x: M, y: 1.45, w: 12.1, h: 12.1 / 2.907, altText: "Event study of 2019 tariffs on Iowa prices and bottles" });
-  const y = 5.75, cw = (W - 2 * M - 2 * 0.3) / 3;
-  [["+5.2% single malt, +6.3% liqueurs", "vs untariffed whiskies and US liqueurs; item + month fixed effects, $-weighted"],
-   ["Placebo: Irish whiskey ≈ 0", "EU product the tariff did not cover: no jump"],
-   ["No reversal", "prices stayed up after the March 2021 suspension; bottles: no detectable change"]].forEach(([h1, b1], i) =>
-    card(s, M + i * (cw + 0.3), y, cw, 1.1, h1, b1));
-  s.addNotes("Suggested presenter: Ray Chang. " + "Design: item x month DiD and quarterly event study, SE clustered by item, $-weighted by pre-period sales, regular-price items ($1-150). " +
-             "Treated: 97 single malts vs 582 untariffed whiskies; 61 covered liqueurs (DE/IE/IT/ES/UK brands) vs 235 US liqueurs. " +
-             "The jump comes one quarter after Oct 2019, matching Iowa's quarterly price reviews. Source: output/tariff2019_results.md.");
+  const s = content("The 2019 tariff raised single-malt prices about 5%");
+  const iw = 8.3;
+  s.addImage({ path: FIG("fig_tariff2019_monthly.png"), x: M, y: 1.45, w: iw, h: iw / (9 / 4.2), altText: "Monthly gap between single-malt Scotch and other whisky prices in Iowa" });
+  caption(s, "Gap between single-malt Scotch and other whiskies, same product each month, weighted by sales. Bars: 95% range", M, 1.5 + iw / (9 / 4.2), iw);
+  const x2 = M + iw + 0.35, cw = W - x2 - M;
+  // tariff2019_iv_robustness.md / tariff2019_results.md ($-weighted)
+  card(s, x2, 1.45, cw, 1.2, "+5.4% single malt, +6.5% liqueurs", "compared with untaxed whiskies and US liqueurs");
+  card(s, x2, 2.8, cw, 1.2, "Before COVID", "the jump arrives in Feb 2020 (+4.7%), after old stock sold out; Iowa's first case was Mar 8");
+  card(s, x2, 4.15, cw, 1.2, "Not the bourbon tariffs", "same +5.5% when we drop US whiskeys that faced retaliation tariffs");
+  card(s, x2, 5.5, cw, 1.2, "Placebo: Irish whiskey +1.3%", "EU whiskey the tariff did not cover: a much smaller move", C.accent3);
+  s.addNotes(P("Ray Chang") + "Design: difference-in-differences with item and month fixed effects, standard errors clustered by item, weighted by pre-tariff sales, regular-price items $1-150. " +
+             "97 single malts vs 582 untaxed whiskies; 61 covered EU/UK liqueurs vs 235 US liqueurs. The tariff started Oct 18 2019; the price step comes in Feb 2020, " +
+             "about one quarterly price review later. After the tariff was suspended (Mar 2021) single-malt prices stayed up (+9.8% in 2022-23); the liqueur gap shrank to +4.4%. " +
+             "Sales: no detectable change, which is the next problem (slide 8). Sources: output/tariff2019_results.md, output/tariff2019_iv_robustness.md.");
 }
 // 6. pass-through
 {
   const s = content("Half the 2019 tariff reached Iowa, then Iowa added 50%");
   // customs_passthrough.md: duty $3.43, supplier cost +$1.55, Iowa price +$2.32, state margin +$0.77 per 750 ml 86-proof bottle
-  s.addChart(pres.charts.BAR, [{ name: "$ per bottle", labels: ["Tariff paid at the border", "Rise in Iowa's supplier price", "Rise in Iowa's price (× 1.5)", "of which: extra state margin"],
+  s.addChart(pres.charts.BAR, [{ name: "$ per bottle", labels: ["Tariff paid at the border", "Rise in Iowa's supplier price", "Rise in Iowa's price (+50%)", "of which: extra for the state"],
                                  values: [3.43, 1.55, 2.32, 0.77] }],
     Object.assign({ x: M, y: 1.5, w: 6.6, h: 4.9, barDir: "bar", catAxisOrientation: "maxMin", showValue: true, dataLabelPosition: "outEnd",
       dataLabelFormatCode: "$0.00", valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" },
       chartColors: [HEX.dk1, HEX.accent2, HEX.accent1, HEX.accent5], showLegend: false, barGapWidthPct: 45,
-      showTitle: true, title: "Single-malt Scotch, $ per 750 ml bottle (86 proof)", titleFontSize: 13, titleColor: HEX.dk2 }, CHART_TXT));
+      showTitle: true, title: "Single-malt Scotch, $ per 750 ml bottle", titleFontSize: 13, titleColor: HEX.dk2 }, CHART_TXT));
   const x2 = 7.6;
   s.addText("How we measured it", { x: x2, y: 1.55, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  bullets(s, ["The tariff is charged on the customs value, not on Iowa's price, so we need that value",
-              "Only single malt paid the duty. Census import records split by duty status therefore give its customs value: $21.72 per proof liter, about half of Iowa's supplier cost",
-              "Pass-through = rise in supplier cost ÷ duty paid"],
+  bullets(s, ["The tariff is charged on the import value at the border, not on Iowa's price",
+              "Census import records give that value for single malt: about half of what Iowa pays suppliers",
+              "Share passed on = rise in Iowa's supplier price ÷ tariff paid"],
           x2, 2.05, W - x2 - M, 2.6, 14);
-  statCard(s, x2, 4.75, 2.45, 1.65, "45%", "single malt\n95% CI 30–61%", C.accent2, 32);
-  statCard(s, x2 + 2.65, 4.75, 2.45, 1.65, "49%", "liqueurs\n95% CI 12–86%", C.accent3, 32);
-  s.addNotes("Suggested presenter: Michal Kozuchowski. " + "Census International Trade API, HS 2208.30.3030 (Scotch and Irish whisky, up to 4 L) from the UK. Rate provision 69 = dutiable under Chapter 99: " +
-             "duty / value = 24.5%, so these lines are the single malts. Liqueurs: HS 2208.70.0030 from DE, IE, IT, ES, UK. " +
-             "The other half was absorbed by exporters and importers. Because Iowa's markup is a percentage, the state earned $0.77 a bottle more from the tariff. " +
-             "Caveat: US-wide customs values; Iowa's single-malt mix may differ. Source: output/customs_passthrough.md.");
+  statCard(s, x2, 4.75, 2.45, 1.65, "45%", "single malt\n95% range 30–61%", C.accent2, 32);
+  statCard(s, x2 + 2.65, 4.75, 2.45, 1.65, "49%", "liqueurs\n95% range 12–86%", C.accent3, 32);
+  s.addNotes(P("Michal Kozuchowski") + "Import value $21.72 per proof liter (customs unit). Census International Trade API, HS 2208.30.3030 (Scotch and Irish whisky up to 4 L) from the UK; rate provision 69 = dutiable under Chapter 99, " +
+             "duty/value = 24.5%, so these lines are the single malts. Liqueurs: HS 2208.70.0030 from DE, IE, IT, ES, UK. Exporters and importers absorbed the other half. " +
+             "Because Iowa's markup is a percentage, the state earned $0.77 a bottle more because of the tariff. Caveat: US-wide import values; Iowa's mix may differ. " +
+             "Source: output/customs_passthrough.md.");
 }
 // 7. 2025
 {
   const s = content("2025–26: 10–15% tariffs, and no change in Iowa prices");
   s.addImage({ path: FIG("fig_tariff2025_event_study.png"), x: M, y: 1.45, w: 12.1, h: 12.1 / 2.935, altText: "Event study of 2025-26 tariffs" });
   const y = 5.7, cw = (W - 2 * M - 2 * 0.3) / 3;
-  card(s, M, y, cw, 1.2, "Robust", "−1.6% to +0.9% in all 5 regimes; even with trends ≤ +2.5%, vs ≈ +6% if fully passed on");
-  card(s, M + cw + 0.3, y, cw, 1.2, "No hidden increases", "re-listed products (new item number) rose +1.1%, vs +5.3% for untariffed ones");
-  card(s, M + 2 * (cw + 0.3), y, cw, 1.2, "Why not like 2019?", "smaller, contested, temporary-looking tariffs; big importers price nationally; weak market", C.accent2);
-  s.addNotes("Suggested presenter: Michal Kozuchowski. " + "Treatment by brand origin (UK whisky, UK gin etc., EU) vs US and USMCA-exempt spirits; base = 12 months before Apr 2025; 2,611 items. " +
-             "Regimes: EU 10% Apr 2025, 15% Aug 2025, 10% (Section 122) Feb 2026, 10% (Section 301) Jul 2026; UK whisky 0% from Jul 2026. " +
-             "The 'why' is an interpretation that contrasts two episodes, not a causal estimate. Sources: output/tariff2025_results.md, docs/data_notes.md.");
+  card(s, M, y, cw, 1.2, "Flat", "−1.6% to +0.9% across all 5 tariff changes, vs about +6% if fully passed on");
+  card(s, M + cw + 0.3, y, cw, 1.2, "No hidden increases", "relaunched products (new item number) rose less than untaxed ones");
+  card(s, M + 2 * (cw + 0.3), y, cw, 1.2, "Why not like 2019?", "smaller, contested, temporary-looking tariffs; big importers price nationally", C.accent2);
+  s.addNotes(P("Michal Kozuchowski") + "Treatment by brand origin (UK, EU) vs US and USMCA-exempt spirits; 2,611 items; base = 12 months before Apr 2025. " +
+             "Regimes: EU 10% Apr 2025, 15% Aug 2025, 10% (Section 122) Feb 2026, 10% (Section 301) Jul 2026; UK whisky 0% from Jul 2026. With group trends the estimate is at most +2.5%. " +
+             "Relaunched products +1.1% vs +5.3% for untaxed ones. The 'why' is our interpretation of two episodes, not a causal estimate. " +
+             "Takeaway for the budget: don't count on tariffs passing through. Sources: output/tariff2025_results.md, docs/data_notes.md.");
 }
 // 8. demand
-section("Demand");
+section("Is 50% right?");
 {
-  const s = content("Iowa buyers barely react to price: demand is inelastic");
-  const cw = 4.1, h = 1.5;
-  statCard(s, M, 1.55, cw, h, "−0.63", "own-price elasticity (logit, item + month fixed effects)", C.accent2, 32);
-  statCard(s, M, 1.55 + h + 0.25, cw, h, "−0.2 to −0.4", "around the item's own list-price increases (2,116 events)", C.accent2, 28);
-  statCard(s, M, 1.55 + 2 * (h + 0.25), cw, h, "+3%", "stores stock up the month before an announced increase", C.accent1, 32);
-  const iw = W - 2 * M - cw - 0.35;
-  s.addImage({ path: FIG("fig_price_change_events.png"), x: M + cw + 0.35, y: 1.55, w: iw, h: iw / 2.159, altText: "Event study around own price changes" });
-  caption(s, "Benchmark: Pennsylvania's state monopoly, −1.2 to −1.5 (Seim & Waldfogel, AER 2013)", M + cw + 0.35, 1.6 + iw / 2.159 + 0.1, iw);
-  s.addNotes("Suggested presenter: Sean Weller. " + "Event study: changes of at least 3% that hold at least 2 months, each compared with up to 20 same-nest items whose price did not change; " +
-             "item and event-by-month fixed effects; SE clustered by item. Increases are the cleaner estimate: price cuts follow falling sales (pre-trend). " +
-             "Sources: output/demand_first_pass.md, output/price_change_events.md.");
+  const s = content("How much do Iowa buyers react to price? Not much");
+  const iw = 9.0;
+  s.addImage({ path: FIG("fig_elasticity_summary.png"), x: M, y: 1.4, w: iw, h: iw / (10 / 4.4), altText: "Elasticity estimates compared with -3" });
+  const x2 = M + iw + 0.3, cw = W - x2 - M;
+  statCard(s, x2, 1.45, cw, 1.75, "2–9%", "fewer bottles of an item sold when its price rises 10%", C.accent2, 34);
+  s.addText("Why the true number may be a bit larger", { x: x2, y: 3.4, w: cw, h: 0.4, fontSize: 14, bold: true, color: C.text2, margin: 0, isTextBox: true });
+  bullets(s, ["Suppliers raise prices when demand is strong",
+              "Stores stock up the month before an increase (+3%)",
+              "Monthly data blur short reactions"], x2, 3.85, cw, 1.9, 13);
+  caption(s, "The tariff estimate is imprecise: its 95% range reaches −2.6 (−3.2 in an unweighted single-malt version). The others are far from −3.", M, 1.5 + iw / (10 / 4.4), iw);
+  s.addNotes(P("Sean Weller") + "Elasticity = % change in sales for a 1% price rise. Logit: item + month + spirit-type-by-calendar-month fixed effects, log price, SE clustered by item: " +
+             "-0.63 (SE 0.05) (output/demand_first_pass.md). Price-change events: 2,116 increases of 2,811 events, each with up to 20 same-type controls: -0.2 to -0.4 " +
+             "(output/price_change_events.md). Tariff as instrument (2SLS, item + month FE, pooled single malt + liqueurs, $-weighted): -0.83 (SE 0.91), cluster F 20.6; " +
+             "single malt alone -0.56 (SE 1.05) (output/tariff2019_iv_robustness.md). Why not use the supplier's cost as the instrument, as proposed? Iowa's price is exactly " +
+             "1.5 x cost, so that first stage is an identity: it just reproduces the uninstrumented answer. The tariff is the part of cost that moved for an outside reason.");
 }
-// 9. what didn't work
+// 9. the markup arithmetic
 {
-  const s = content("What didn't work: the nested logit could not be identified");
+  const s = content("At these reactions, 50% is far below the revenue maximum");
+  const iw = 7.0;
+  s.addImage({ path: FIG("fig_markup_arithmetic.png"), x: M, y: 1.4, w: iw, h: iw / 2, altText: "Revenue-maximizing markup against elasticity" });
+  caption(s, "Textbook rule: markup that brings in the most revenue = 1 ÷ (reaction − 1)", M, 1.45 + iw / 2, iw);
+  const x2 = M + iw + 0.35;
+  s.addText("If Iowa changed its markup (central case)", { x: x2, y: 1.45, w: W - x2 - M, h: 0.4, fontSize: 15, bold: true, color: C.text2, margin: 0, isTextBox: true });
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 } } });
-  const rows = [
-    [hdr("Specification"), hdr("Price effect"), hdr("Nesting parameter"), hdr("Verdict")],
-    ["Nested logit, OLS", "≈ 0", "σ = 0.99", "mechanical: σ → 1 without instruments"],
-    ["2SLS, nest-count instruments", "wrong size", "σ = 1.6", "invalid (σ must be < 1)"],
-    ["2SLS, class-20 spec (rival-vendor characteristics, brand-group demeaning)", "positive (+0.006)", "λ = 0.94", "invalid; instruments weak (partial R² < 1%)"],
-  ];
-  s.addTable(rows, { x: M, y: 1.6, w: 7.6, colW: [2.6, 1.3, 1.4, 2.3], fontSize: 14, color: HEX.dk1, border: { type: "solid", pt: 0.5, color: HEX.accent6 },
-                     fill: { color: HEX.lt1 }, valign: "middle", rowH: [0.55, 0.8, 0.8, 1.15] });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.55, w: W - 2 * M, h: 0.95, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "consequence" });
-  s.addText([{ text: "Consequence  ", options: { bold: true, color: C.accent1 } }, { text: "Every policy number in this talk is a range over substitution (σ) and market size, not a single point estimate", options: { color: C.background1 } }],
-            { x: M + 0.3, y: 5.6, w: W - 2 * M - 0.6, h: 0.85, fontSize: 16, valign: "middle", margin: 0, isTextBox: true });
-  const x2 = M + 7.6 + 0.4;
-  s.addText("What we learned", { x: x2, y: 1.6, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  bullets(s, ["Rival products' characteristics barely move within a spirit type from month to month, so they can't shift prices",
-              "Prices themselves move rarely: little variation to separate price from substitution",
-              "So we use the logit elasticity and treat substitution within spirit type (σ = 0, 0.5, 0.8) as a sensitivity range in every simulation"],
-          x2, 2.1, W - x2 - M, 3.6, 14);
-  s.addNotes("Suggested presenter: Sean Weller. " + "The brief asks us to explain what did not work. We followed the professor's class-20 Zappos specification. " +
-             "Cluster-robust first-stage F is large (163 and 73) but partial R-squared is under 1% and the price coefficient has the wrong sign. " +
-             "Sources: output/nested_logit.md, output/demand_first_pass.md, docs/review_log.md.");
+  // markup_policy.md (3), elasticity -0.63, sigma 0.5, M 2x
+  s.addTable([[hdr("Markup"), hdr("State, $M/yr"), hdr("Alcohol"), hdr("Buyers, $M/yr")],
+              ["40%", "−27", "+1.1%", "save 28"], ["50% (today)", "0", "0", "0"], ["60%", "+26", "−1.0%", "pay 28"], ["75%", "+64", "−2.5%", "pay 69"]],
+             { x: x2, y: 1.95, w: W - x2 - M, colW: [1.45, 1.3, 1.05, 1.33], fontSize: 13, color: HEX.dk1, border: { type: "solid", pt: 0.5, color: HEX.accent6 },
+               fill: { color: HEX.lt1 }, valign: "middle", rowH: 0.42 });
+  bullets(s, ["Raising the markup mostly moves money from buyers to the state; drinking barely falls",
+              "So 50% is a choice to keep prices low. Pennsylvania's state stores behave the same way (Seim & Waldfogel)"],
+          x2, 4.35, W - x2 - M, 1.5, 13);
+  caption(s, "Big markups would also send more Iowans across the state line, which our model leaves out", x2, 5.85, W - x2 - M);
+  s.addNotes(P("Sean Weller") + "Lerner / inverse-elasticity rule: (p - c)/p = 1/|e|. A 50% markup gives (p - c)/p = 1/3, so it maximizes revenue only if |e| = 3. " +
+             "Revenue-maximizing markup = 1/(|e| - 1): 200% at -1.5, 500% at -1.2; with |e| < 1 a higher price always raises revenue. The elasticity that matters for a uniform " +
+             "markup is for ALL spirits, which in our model is even smaller (-0.16 in the central case) because most switching is between bottles. " +
+             "Table: 09-style simulation, elasticity -0.63, substitution within type 0.5, market size 2x; 60% gives +$21-27M across all assumptions. 75% is outside the price changes in our data. " +
+             "Seim & Waldfogel (AER 2013) find Pennsylvania's choices match profit plus a weight on consumers. Raising the markup above 50% needs the legislature (123.24 says 'up to fifty percent'). " +
+             "Source: output/markup_policy.md.");
 }
-// 10. HF 830 incidence
+// 10. what didn't work
+{
+  const s = content("What didn't work, and what we learned from it");
+  const cw = (W - 2 * M - 0.4) / 2;
+  card(s, M, 1.5, cw, 2.0, "Which bottles substitute for which? (nested logit)",
+       "We tried to measure whether a buyer who skips Smirnoff picks another vodka or a rum. The estimates came out impossible (a price increase that raises sales). " +
+       "Our groups were suppliers, not brands, and rivals' products barely change month to month, so nothing separated price from substitution.", C.accent2);
+  card(s, M + cw + 0.4, 1.5, cw, 2.0, "Different markups for each spirit type",
+       "The textbook says to mark up most what buyers react to least. We estimated a reaction per spirit type. They are too similar (−0.5 to −1.0) for this to matter: " +
+       "about $1M a year at most. Tequila even came out the wrong way: its prices rose during a tequila boom.", C.accent2);
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 3.8, w: W - 2 * M, h: 1.2, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "consequence" });
+  s.addText([{ text: "Consequence  ", options: { bold: true, color: C.accent1 } },
+             { text: "Every policy number from here on is a range over how much buyers switch between bottles and how many could stop buying, not a single point", options: { color: C.background1 } }],
+            { x: M + 0.3, y: 3.85, w: W - 2 * M - 0.6, h: 1.1, fontSize: 16, valign: "middle", margin: 0, isTextBox: true });
+  s.addText("Next time: group by brand, use rivals' tariff exposure as the outside shock, and use county-level markets", { x: M, y: 5.25, w: W - 2 * M, h: 0.5, fontSize: 14, italic: true, color: C.accent5, margin: 0, isTextBox: true });
+  s.addNotes(P("Sean Weller") + "The brief asks us to show what did not work. Nested logit (08), class-20 specification: price coefficient +0.006 and nesting parameter sigma = 0.94 with " +
+             "rival-vendor characteristic instruments; OLS gives sigma = 0.99 mechanically. The review traced the failure to our choices: vendor groups rather than brands, " +
+             "price per liter in levels, no month effects, and instruments that barely move. We use sigma for the within-type correlation throughout (0 = no extra switching within type). " +
+             "Spirit-type elasticities: output/markup_policy.md section 1 (brandy -1.1, whiskey -0.56, vodka -0.71, liqueurs -0.70; tequila +0.94, treated as average). " +
+             "Ramsey markups by type, revenue-neutral: buyers' cost under $1.1M, alcohol +0.1% to +1.2%.");
+}
+// 11. HF 830 incidence
 section("Policy");
 {
-  const s = content("A minimum price (HF 830) would hit cheap big bottles hardest");
+  const s = content("A minimum price (bill HF 830) would hit cheap big bottles");
   // counterfactuals.md incidence table (elasticity -0.63, sigma 0.5, M 2x)
   s.addChart(pres.charts.BAR, [
       { name: "price change %", labels: ["Cheapest quarter", "2nd", "3rd", "Priciest quarter"], values: [64.4, 0, 0, 0] },
@@ -272,104 +309,126 @@ section("Policy");
     Object.assign({ x: M, y: 1.5, w: 7.2, h: 4.9, barDir: "col", barGrouping: "clustered", showValue: true, dataLabelPosition: "outEnd",
       dataLabelFormatCode: "+0;-0;0", valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" },
       chartColors: [HEX.accent2, HEX.accent3], showLegend: true, legendPos: "t", legendFontSize: 12, barGapWidthPct: 60,
-      showTitle: true, title: "Products grouped by price per liter of alcohol, central case", titleFontSize: 13, titleColor: HEX.dk2 }, CHART_TXT));
+      showTitle: true, title: "Bottles grouped by price per liter, central case", titleFontSize: 13, titleColor: HEX.dk2 }, CHART_TXT));
   const x2 = M + 7.2 + 0.4;
-  statCard(s, x2, 1.55, W - x2 - M, 1.45, "48% of liters", "are below the floor (but only 14% of products)", C.accent2, 28);
+  statCard(s, x2, 1.55, W - x2 - M, 1.45, "48% of liters", "fall below the floor (only 14% of products)", C.accent2, 28);
   s.addText("Examples, 1.75 L bottles (Iowa price)", { x: x2, y: 3.25, w: W - x2 - M, h: 0.4, fontSize: 15, bold: true, color: C.text2, margin: 0, isTextBox: true });
   bullets(s, ["Hawkeye Vodka: $11.24 → $29.17 (+160%)", "Black Velvet whisky: $17.24 → $29.17 (+69%)", "Tito's Vodka: $28.50 → $29.17 (+2%)"],
           x2, 3.7, W - x2 - M, 1.4, 14);
-  caption(s, "Drinkers trade up: pricier products sell more. Pure alcohol falls about 2–11% overall. Price jumps this large are far outside our data, so treat the size as a range", x2, 5.3, W - x2 - M);
-  s.addNotes("Suggested presenter: Nick Giamalis. " + "Floor: $0.50 per 18 ml of pure alcohol on the supplier price, so a 1.75 L 80-proof bottle has a floor supplier price of $19.44 and an Iowa price of $29.17. " +
-             "Central case: elasticity -0.63, sigma 0.5, market size 2x liters. Pure-alcohol range -1.8% to -10.7% across sigma and market size. Source: output/counterfactuals.md.");
+  caption(s, "Spirits bought in Iowa fall 2–11% in pure alcohol. Some drinkers would switch to beer or wine, or buy across the border, so total drinking falls by less", x2, 5.25, W - x2 - M);
+  s.addNotes(P("Nick Giamalis") + "Floor: $0.50 per 18 ml of pure alcohol on the supplier price, so a 1.75 L 80-proof bottle has a floor supplier price of $19.44 and an Iowa price of $29.17. " +
+             "Central case: elasticity -0.63, sigma 0.5, market size 2x liters. Pure alcohol -1.8% to -10.7% across assumptions. Pricier bottles gain sales in the model " +
+             "because buyers switch within spirits; that is a property of the model, not something we observe. Price jumps of 60-160% are far outside our data. " +
+             "Scotland's minimum price cut all alcohol sales about 3% (Public Health Scotland 2023): a retail floor on all alcohol, so only a rough comparison. Source: output/counterfactuals.md.");
 }
-// 11. who gets the money
+// 12. who gets the money
 {
   const s = content("HF 830's money goes to suppliers, unless the law stops them");
   const iw = 8.0;
   s.addImage({ path: FIG("fig_hf830_who_gets_money.png"), x: M, y: 1.5, w: iw, h: iw / (9 / 5.2), altText: "State vs supplier gains under HF 830 and the alcohol markup" });
   const x2 = M + iw + 0.35;
   s.addText("Why suppliers win", { x: x2, y: 1.55, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  bullets(s, ["The bill sets the state price at 1.5 × max(supplier price, floor)",
-              "A supplier below the floor can raise its own price up to the floor: the shelf price doesn't change, and it keeps the difference",
-              "Then the state gains only $13–26M a year instead of $44–60M, and suppliers get $27–53M",
-              "Buyers living near the border can shop across the state line: that costs $3–15M a year if 10–50% of affected volume leaves"],
-          x2, 2.05, W - x2 - M, 4.4, 14);
-  s.addNotes("Suggested presenter: Nick Giamalis. " + "Ranges over sigma in {0, .5, .8} and market size {1.5, 2, 3}x liters at elasticity -0.63; dot = central case. " +
-             "Upper bounds with no quantity response: state +$68M (suppliers keep prices) or +$23M (suppliers price up). Source: output/counterfactuals.md, code/10_slide_figures.py.");
+  bullets(s, ["The bill sets Iowa's price at 1.5 × the higher of the supplier's price and the floor",
+              "So a supplier below the floor can raise its price up to the floor: the shelf price stays the same and the supplier keeps the difference",
+              "Then the state gains $13–26M a year instead of $44–60M, and suppliers gain $27–53M"],
+          x2, 2.05, W - x2 - M, 3.2, 14);
+  caption(s, "Border shopping would cost the state another $3–15M a year (assumed, not estimated)", x2, 5.55, W - x2 - M);
+  s.addNotes(P("Nick Giamalis") + "Ranges over sigma {0, .5, .8} and market size {1.5, 2, 3}x liters at elasticity -0.63; dot = central case. " +
+             "Upper bounds with no change in quantities: state +$68M (suppliers keep prices) or +$23M (suppliers price up). Border leakage: if 10/25/50% of floor-bound volume in " +
+             "border counties left the state. Sources: output/counterfactuals.md, code/10_slide_figures.py.");
 }
-// 12. alcohol markup
+// 13. alcohol markup
 {
-  const s = content("A better tool: put the markup on the alcohol, not on the price");
-  const iw = 8.0;
-  s.addImage({ path: FIG("fig_policy_alcohol.png"), x: M, y: 1.5, w: iw, h: iw / (9 / 5.0), altText: "Change in pure alcohol by policy" });
-  const x2 = M + iw + 0.35;
-  statCard(s, x2, 1.55, W - x2 - M, 1.5, "≈ $18", "per liter of pure alcohol replaces the 50% markup and raises the same revenue", C.accent1, 34);
-  bullets(s, ["Pure alcohol −1% to −7% at zero revenue cost to the state",
-              "No floor, so nothing for suppliers to price up to",
-              "Hits the strongest, cheapest alcohol hardest, the same products as HF 830",
-              "Scotland's minimum price cut alcohol sales about 3% (Public Health Scotland, 2023), in line with our ranges"],
-          x2, 3.3, W - x2 - M, 3.2, 14);
-  s.addNotes("Suggested presenter: Nick Giamalis. " + "Policy B in 09: state price = supplier cost + t × liters of pure alcohol, with t solved so the state margin is unchanged ($17.8-19.8 across assumptions; $18.13 in the central case). " +
-             "Central case: pure alcohol -2.9%. Stores spend about $21M more because buyers shift toward pricier, lower-strength products; that money goes to suppliers through volume, not a windfall.");
+  const s = content("A cheaper fix: tilt the markup toward strong, cheap liquor");
+  const iw = 7.0;
+  s.addImage({ path: FIG("fig_who_pays_tiers.png"), x: M, y: 1.45, w: iw, h: iw / 2, altText: "Price change by price tier under HF 830 and an alcohol-content markup" });
+  caption(s, "Central case. Alcohol-content markup = about $18 per liter of pure alcohol instead of 50%", M, 1.5 + iw / 2, iw);
+  const x2 = M + iw + 0.35, cw = W - x2 - M;
+  statCard(s, x2, 1.45, cw, 1.4, "−1% to −7%", "pure alcohol, with the state's revenue unchanged", C.accent3, 30);
+  card(s, x2, 3.0, cw, 1.15, "Who pays", "buyers of the cheapest bottles pay about $36M a year more; buyers of pricier bottles save about $39M", C.accent2);
+  card(s, x2, 4.3, cw, 1.15, "No supplier windfall", "no floor to price up to: a supplier's price still moves Iowa's price");
+  card(s, x2, 5.6, cw, 1.15, "No new law needed", "the agency may raise markups on selected kinds if the average stays within 50% (here: 46–48%)");
+  s.addNotes(P("Nick Giamalis") + "Policy B: state price = supplier price + t x liters of pure alcohol, t solved so the state's margin is unchanged ($18.13 in the central case). " +
+             "Pure alcohol -1.2% to -6.9% at elasticity -0.63 (-0.8% to -11.1% across all elasticities). By tier (central case): cheapest quarter +36% price, buyers' cost +$36M/yr; " +
+             "pricier quarters -5% to -26%, buyers save $39M/yr. Buyers' cost = rule-of-a-half loss at the state's price to stores. This is regressive: the cheapest bottles are bought " +
+             "disproportionately by lower-income and heavier drinkers. Legal: Iowa Code 123.24(2)(b); the average return on supplier cost falls to 46-48% because buyers trade up. " +
+             "Whether a per-liter formula counts as 'selected kinds' needs a legal check; markups set by spirit type and size clearly do. Source: output/markup_policy.md, output/counterfactuals.md.");
 }
-// 13. recommendations + limits (dark)
+// 14. recommendations + limits (dark)
 section("Conclusion");
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: sectionNow });
-  s.addText("What Iowa should do", { x: M, y: 0.5, w: 12, h: 0.9, fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: C.background1, margin: 0, isTextBox: true });
-  const recs = [["Price alcohol content", "Replace part of the 50% markup with about $18 per liter of pure alcohol: less drinking at the same revenue"],
-                ["Fix HF 830 if it moves", "Collect the gap between the floor and the supplier's price as a state levy, so suppliers gain nothing by pricing up to the floor"],
-                ["Don't budget on tariffs passing through", "About half reached Iowa in 2019 and none in 2025. It depends on supplier strategy, not on Iowa's markup rule"]];
+  s.addText("What Iowa should do, and what it costs", { x: M, y: 0.45, w: 12, h: 0.9, fontFace: THEME.headFontFace, fontSize: 34, bold: true, color: C.background1, margin: 0, isTextBox: true });
+  const recs = [["State agency (ABD): keep the 50% average", "If the goal is less drinking, tilt markups toward strong, cheap liquor. Cost: about $36M a year from buyers of the cheapest bottles"],
+                ["Legislature: if it wants revenue, raise the cap", "Each 10 points of markup adds about $26M a year, paid almost entirely by buyers; drinking falls only about 1%"],
+                ["Legislature: if HF 830 moves, close the gap", "Collect the difference between the floor and the supplier's price as a state fee, or suppliers keep $27–53M a year"],
+                ["Budget office: don't count on tariffs", "About half reached Iowa in 2019 and none in 2025: suppliers decide, not Iowa's formula"]];
   recs.forEach(([h1, b1], i) => {
-    const y = 1.65 + i * 1.25;
+    const y = 1.5 + i * 1.3;
     badge(s, M, y + 0.05, String(i + 1));
-    s.addText([{ text: h1, options: { bold: true, color: C.accent1, fontSize: 18, breakLine: true } }, { text: b1, options: { color: C.background1, fontSize: 15 } }],
-              { x: M + 0.7, y, w: 7.3, h: 1.1, valign: "top", margin: 0, isTextBox: true });
+    s.addText([{ text: h1, options: { bold: true, color: C.accent1, fontSize: 17, breakLine: true } }, { text: b1, options: { color: C.background1, fontSize: 14 } }],
+              { x: M + 0.7, y, w: 7.4, h: 1.15, valign: "top", margin: 0, isTextBox: true });
   });
-  const x2 = 8.9;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x2, y: 1.6, w: W - x2 - M, h: 3.9, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.background1 }, objectName: "limits" });
-  s.addText("Limits", { x: x2 + 0.25, y: 1.75, w: W - x2 - M - 0.5, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  bullets(s, ["Store orders, not what people drink; shelf markups assumed unchanged",
-              "Elasticity comes from small price changes and is stretched to large jumps, so we show ranges",
-              "Customs values are US-wide averages",
-              "Substitution within spirit type isn't identified (σ is a range)"],
-          x2 + 0.25, 2.25, W - x2 - M - 0.5, 3.1, 14);
-  s.addNotes("Suggested presenter: Nick Giamalis. " + "Close (about 1 minute). Then questions. Backup slides follow: simulation assumptions and how we used AI and checked ourselves.");
+  const x2 = 8.95;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x2, y: 1.5, w: W - x2 - M, h: 4.95, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.background1 }, objectName: "limits" });
+  s.addText("Limits", { x: x2 + 0.25, y: 1.65, w: W - x2 - M - 0.5, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
+  bullets(s, ["Store orders, not what people drink; stores' own markups held fixed",
+              "Spirits only: beer, wine and border shopping are outside the model",
+              "Reactions come from small price changes, stretched to big ones, so we show ranges",
+              "Substitution between bottles is assumed, not estimated",
+              "Import values are US-wide averages"],
+          x2 + 0.25, 2.15, W - x2 - M - 0.5, 4.2, 13);
+  s.addNotes(P("Nick Giamalis") + "Close, about 1 minute. Each recommendation names who decides and what it costs. 1: Iowa Code 123.24(2)(b), output/markup_policy.md. " +
+             "2: needs a change to 123.24's 'up to fifty percent'; +$21-27M per 10 points across assumptions. 3: output/counterfactuals.md (A2). 4: output/customs_passthrough.md, tariff2025_results.md. " +
+             "Then questions. Backup slides follow.");
 }
 // ---------- appendix ----------
 section("Appendix");
 {
+  const s = content("Appendix: likely questions");
+  const qa = [["Isn't your elasticity biased toward zero?", "Probably somewhat (suppliers time increases, stores stock up). The tariff-based estimate is −0.83 but wide (−2.6 to +1.0; one unweighted version reaches −3.2). Only the far edge of the noisiest estimate gets to −3"],
+              ["Why not use supplier cost as the instrument?", "Iowa's price is exactly 1.5 × cost, so that 'first stage' is an identity and just repeats the plain regression. The tariff is the part of cost that moved for an outside reason"],
+              ["The single-malt step comes in Feb 2020: COVID?", "No: Iowa's first case was Mar 8 2020, and the gap is already +4.7% in Feb. It lags the tariff because stores sold old stock first"],
+              ["Bourbon faced EU tariffs from 2018: bad controls?", "Dropping bourbon, Tennessee and rye leaves the effect at +5.5% (vs +5.4%)"],
+              ["Would people just drink beer or drive to Missouri?", "Some would; our model covers spirits only. The border cost is shown as an assumption ($3–15M)"],
+              ["Does 'pure alcohol' mean ethanol?", "Yes: liters × proof ÷ 200, the same base HF 830 uses (per 18 ml of alcohol)"]];
+  const cw = (W - 2 * M - 0.3) / 2, ch = 1.6;
+  qa.forEach(([q, a], i) => card(s, M + (i % 2) * (cw + 0.3), 1.4 + Math.floor(i / 2) * (ch + 0.15), cw, ch, q, a));
+  s.addNotes("Q&A backup (anyone). Sources: output/tariff2019_iv_robustness.md, output/markup_policy.md, output/counterfactuals.md.");
+}
+{
   const s = content("Appendix: assumptions behind the simulations");
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 } } });
   const rows = [[hdr("Choice"), hdr("Value"), hdr("Why / robustness")],
-    ["Demand", "Nested logit in log price, calibrated to the data", "Own elasticity −0.63 (05); fans at −0.4 and −1.0"],
-    ["Substitution within spirit type σ", "0, 0.5, 0.8", "Not identified (08), so we report the range"],
-    ["Market size M", "1.5×, 2×, 3× observed liters", "Outside option = not buying spirits in Iowa"],
+    ["Demand", "Logit with spirit-type groups, log price, calibrated to the data", "Item elasticity −0.63 (05); fans at −0.4 and −0.93/−1.0"],
+    ["Switching within spirit type (σ)", "0, 0.5, 0.8", "Not identified (08), so we report the range"],
+    ["Market size", "1.5×, 2×, 3× observed liters", "Outside option = not buying spirits in Iowa"],
     ["Baseline", "Nov 2025 – Oct 2026: 4,988 items, 21.6M liters, $139M margin", "Latest 12 months"],
-    ["HF 830 floor", "$0.50 per 18 ml of pure alcohol on the supplier price", "Bill text; A1 = suppliers keep their prices, A2 = suppliers price up to the floor"],
-    ["Alcohol markup", "c + t × liters of alcohol; t solves for the same state margin", "t ≈ $18 per liter of pure alcohol"],
+    ["HF 830 floor", "$0.50 per 18 ml of pure alcohol on the supplier price", "Bill text; A1 = suppliers keep prices, A2 = suppliers price up to the floor"],
+    ["Alcohol markup", "supplier price + t × liters of alcohol; same state margin", "t ≈ $18 per liter of pure alcohol"],
+    ["Buyers' cost", "Rule-of-a-half loss at the state's price to stores", "Before store markups"],
     ["Border leakage", "10 / 25 / 50% of floor-bound volume in border counties", "$30M of post-floor margin at stake"]];
-  s.addTable(rows, { x: M, y: 1.55, w: W - 2 * M, colW: [2.9, 4.5, 4.73], fontSize: 13, color: HEX.dk1, border: { type: "solid", pt: 0.5, color: HEX.accent6 },
+  s.addTable(rows, { x: M, y: 1.45, w: W - 2 * M, colW: [2.9, 4.5, 4.73], fontSize: 13, color: HEX.dk1, border: { type: "solid", pt: 0.5, color: HEX.accent6 },
                      fill: { color: HEX.lt1 }, valign: "middle" });
-  s.addNotes("Suggested presenter: Q&A backup (anyone). " + "Source: code/09_counterfactuals.py and output/counterfactuals.md.");
+  s.addNotes("Q&A backup (anyone). Source: code/09_counterfactuals.py, code/13_markup_policy.py.");
 }
 {
   const s = content("Appendix: how we used AI, and how we checked it");
-  card(s, M, 1.6, 5.9, 1.45, "AI did the heavy lifting",
-       "Downloading 9 years of data, the DuckDB pipeline, fast fixed-effects 2SLS in numpy, checking tariff dates and the bill text against primary sources");
-  card(s, M, 3.3, 5.9, 1.45, "Independent AI reviewers, twice",
-       "A separate \"skeptical IO economist\" agent critiqued code and results; every point and our response is in docs/review_log.md");
-  card(s, M, 5.0, 5.9, 1.45, "What the review caught",
-       "Our first nested logit gave σ ≈ 1. The reviewer showed this was mechanical (no valid instruments), so we report it as a failure, not a result", C.accent2);
+  card(s, M, 1.5, 5.9, 1.45, "AI did the heavy lifting",
+       "Downloading 9 years of data, the DuckDB pipeline, fast fixed-effects regressions in numpy, checking tariff dates, the bill and the Iowa Code against primary sources");
+  card(s, M, 3.15, 5.9, 1.45, "Independent reviewers, three rounds",
+       "Separate \"skeptical economist\" reviews critiqued code and results; every point and our response is in docs/review_log.md");
+  card(s, M, 4.8, 5.9, 1.45, "What the reviews caught",
+       "A nested logit that looked fine but was mechanical; a question that had drifted from the one we proposed; whether the 2019 jump was really COVID", C.accent2);
   const x2 = M + 5.9 + 0.4;
-  s.addText("What the reviews changed", { x: x2, y: 1.6, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
-  bullets(s, ["Dropped \"the revenue-maximizing markup\": it isn't identified",
-              "Pass-through measured against the customs value (the tariff's base), not Iowa's price",
-              "Treatment coded by brand origin, plus a placebo, group trends and a re-listing check",
-              "HF 830: added the case where suppliers price up to the floor, which became a headline",
-              "Simulations reported as ranges over assumptions, checked against Scotland"],
-          x2, 2.1, W - x2 - M, 4.3, 14);
-  s.addNotes("Suggested presenter: Q&A backup (anyone). " + "The course is Empirical Strategy with AI: this slide shows the workflow. Full log in docs/review_log.md.");
+  s.addText("What the reviews changed", { x: x2, y: 1.5, w: W - x2 - M, h: 0.4, fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
+  bullets(s, ["Back to the approved question, answered with the markup rule rather than an unidentified model",
+              "The tariff used as a price instrument, plus pre-COVID and no-bourbon checks",
+              "Pass-through measured against the import value, the tariff's actual base",
+              "HF 830: the case where suppliers price up to the floor",
+              "Every recommendation names who decides and who pays"],
+          x2, 2.0, W - x2 - M, 4.3, 14);
+  s.addNotes("Q&A backup (anyone). The course is Empirical Strategy with AI: this slide shows the workflow. Full log in docs/review_log.md.");
 }
 
 (async () => {

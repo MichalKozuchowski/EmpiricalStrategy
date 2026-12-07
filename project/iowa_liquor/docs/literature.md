@@ -23,7 +23,7 @@ Katja Seim (now at Yale) and Joel Waldfogel.
 **Question.** Pennsylvania's liquor control board (PLCB) is a state monopoly that runs about 620 liquor stores. Does it choose the number and location of stores to maximize **profit** or **welfare** (consumer + producer surplus)?
 
 **Institutions** (relevant to Iowa):
-- Pennsylvania is the largest of **18 "control" states**. Pennsylvania is a monopolist at both wholesale and retail. **Iowa controls only wholesale**: since privatization, private licensed stores ("Class E") do the retailing.
+- Pennsylvania is the largest of the **17 "control" states** (NABCA counts 18 control jurisdictions, including Maryland counties). Pennsylvania is a monopolist at both wholesale and retail. **Iowa controls only wholesale**: since privatization, private licensed stores ("Class E") do the retailing.
 - **Prices are set by a markup rule and are identical at every store:** retail = (wholesale × 1.3 + bottle fee) × 1.18 tax, rounded to end in 9.
 - **Iowa's rule is simpler:** the state price to stores = 1.5 × the supplier's price. Iowa Code §123.24(2): (a) the manufacturer's price; (b) "a markup of up to fifty percent", which may be higher on selected kinds if the average return stays within 50%; (c) a split-case charge; (d) a bottle surcharge to cover container disposal. We confirm 1.5× for 99.9% of items in the current price list.
 - **Iowa HF 830 (2025)**, introduced Mar 7, 2025 and never out of committee, would add a **minimum unit price**: "fifty cents per eighteen milliliters of alcohol in the package". The 50% markup would then apply to the greater of the manufacturer's price and that floor. Source: https://www.legis.iowa.gov/docs/publications/LGI/91/HF830.pdf. **This is our main policy counterfactual.**

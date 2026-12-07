@@ -38,11 +38,13 @@
 
 ## Results (v3, after two independent reviews; see `review_log.md`)
 **2019 Airbus tariffs** (`04`; item + month FE, $-weighted, regular-price items, Jul 2018 – Dec 2023):
-- **Single malts (97 items vs 582 untariffed whiskies):** Iowa price **+5.2% (SE 0.9)** while the tariff was on, **+5.7%** in Mar–Dec 2021 after the suspension.
-- **Covered DE/IE/IT/ES/UK liqueurs (61 items vs 235 US liqueurs):** **+6.3% (SE 2.3)** on, **+7.6%** after; **+4.4%** in 2022–23.
+- **Single malts (97 items vs 582 untariffed whiskies):** Iowa price **+5.4% (0.052 log points, SE 0.009)** while the tariff was on, **+5.7%** in Mar–Dec 2021 after the suspension.
+- **Covered DE/IE/IT/ES/UK liqueurs (61 items vs 235 US liqueurs):** **+6.5% (0.063 log points, SE 0.023)** on, **+7.6%** after; **+4.4%** in 2022–23.
 - **Placebo, Republic of Ireland whiskey (EU, not covered; 44 items):** +1.3% $-weighted (SE 0.5), −0.4% unweighted. Near zero, so the jump is not a general "European spirits" shock.
 - **Pre-trends are flat.** The jump comes one quarter after Oct 2019, matching the quarterly price-review lag.
-- **No reversal after the suspension.** Single malt then drifts up again from late 2022 (+9.8% in 2022–23), a separate single-malt trend (premiumization, aged-stock costs) that we do not attribute to the tariff.
+- **After the suspension:** single-malt prices stayed up and drift higher from late 2022 (+9.8% in 2022–23), a separate single-malt trend (premiumization, aged-stock costs) that we do not attribute to the tariff. The liqueur gap shrank (+7.6% in Mar–Dec 2021, +4.4% in 2022–23), so liqueurs partly reversed.
+- **Timing and robustness (`12`):** the monthly single-malt gap is ~0 through Jan 2020 and +4.7% (SE 1.4) in Feb 2020, before Iowa's first COVID case (Mar 8 2020): stores sold pre-tariff stock first. Dropping bourbon/Tennessee/rye controls (EU/UK retaliation from 2018): +5.5% vs +5.4%.
+- **The tariff as a price instrument (`12`):** 2SLS of log bottles on log price, instrumented by treated × tariff-in-force, item + month FE: single malt −0.56 (SE 1.05; $-weighted, cluster F 33.8), liqueurs −0.93 (SE 1.23), pooled −0.83 (SE 0.91, F 20.6). Supplier cost is not a usable instrument: Iowa's price is exactly 1.5 × cost.
 - **Pass-through, exact (`11`):** Census import data split by rate provision. Only single malt paid the tariff, so the dutiable UK whisky lines (rate provision 69) are single malt.
   - **Customs value:** $21.72 per proof liter, about $14 per 750 ml bottle at 86 proof. That's 49% of Iowa's supplier cost.
   - **Effective rate:** 24.5%.
@@ -109,5 +111,12 @@
 | Japan, other | 10% → 15% (Japan from Aug 7 2025) | Small in Iowa; excluded |
 
 ## Open data questions
-- Customs unit values (Census International Trade API, free key) to convert the 2019 price effect into exact pass-through.
 - Border counties: is demand more elastic near Illinois/Missouri/Nebraska/Minnesota/Wisconsin/South Dakota (cross-border leakage would cap any markup)?
+
+## The 50% markup: law and arithmetic (added Dec 7, `13`)
+- **Iowa Code §123.24(2)(b)** (2026 Code, checked at legis.iowa.gov): the price includes "A markup of up to fifty percent of the wholesale price paid by the department for the alcoholic liquor. The department may increase the markup on selected kinds of alcoholic liquor sold by the department if the average return to the department on all sales of alcoholic liquor does not exceed the wholesale price paid by the department and the fifty percent markup." So category markups within a 50% average need no new law; raising the average does.
+- **Lerner rule:** a 50% markup means (p − c)/p = 1/3, revenue-maximizing only at elasticity −3. Revenue-maximizing markup = 1/(|e| − 1): 200% at −1.5, 500% at −1.2; none at |e| ≤ 1.
+- **Elasticity by spirit type** (05 logit with log price × type): brandy −1.1, gin −0.85, rum −0.79, vodka −0.71, liqueurs −0.70, other −0.57, whiskey −0.56, tequila **+0.94** (wrong sign; treated as average in simulations).
+- **Uniform markup (central case):** 40% → state −$27M/yr, pure alcohol +1.1%; 60% → +$26M, −1.0%; 75% → +$64M, −2.5%; 100% → +$126M, −4.6%. Buyers' cost (rule of a half) moves almost one-for-one with the state's gain.
+- **Who pays under the alcohol-content markup (central case):** cheapest quarter by price per liter +36% price, buyers +$36M/yr; the other three quarters −5% to −26%, buyers −$39M/yr. Average return on supplier cost 46–48%.
+- **Control states:** 17 (NABCA counts 18 control jurisdictions, including Maryland counties).

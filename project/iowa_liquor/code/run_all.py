@@ -17,7 +17,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = ["01_download", "02_build_panel", "03_descriptives", "04_tariff_2019_scotch", "05_demand_first_pass",
          "06_tariff_2025", "07_price_change_events", "08_nested_logit", "09_counterfactuals", "10_slide_figures",
-         "11_customs_passthrough"]
+         "11_customs_passthrough", "12_tariff2019_iv_robustness", "13_markup_policy", "14_elasticity_summary_fig"]
 wanted = sys.argv[1:]
 for step in STEPS:
     if wanted and step[:2] not in wanted:
