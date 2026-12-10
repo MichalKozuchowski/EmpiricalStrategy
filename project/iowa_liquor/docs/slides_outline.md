@@ -1,6 +1,6 @@
 # Slides outline (15 minutes; every team member presents)
 
-**The deck:** `slides/Iowa_Liquor_Final.pptx`, 14 slides + 3 backup, with speaker notes on every slide (presenter, method detail, sources). Rebuild with `slides/build_deck.js`. Version 3 (Dec 7) follows review 3 (`docs/review_log.md`): back to the approved question, plain words on the slides, method detail in the notes and backup.
+**The deck:** `slides/Iowa_Liquor_Final.pptx`, 14 slides + 4 backup, with speaker notes on every slide (presenter, method detail, sources). Every content slide has a small source line on the footer row (Dec 9), and backup slide A3 lists full citations. Rebuild with `slides/build_deck.js`. Version 3 (Dec 7) follows review 3 (`docs/review_log.md`): back to the approved question, plain words on the slides, method detail in the notes and backup.
 
 **Headline:** *50% is a choice to keep liquor cheap, not a revenue maximum. If Iowa wants less drinking at the same revenue, it can tilt markups toward strong, cheap liquor within its current 50% average; a minimum price as written would hand suppliers $27–53M a year.*
 
@@ -34,7 +34,8 @@
 | 14 | What Iowa should do, and what it costs | four recommendations, each with who decides and who pays; limits | all |
 | A1 | Likely questions | bias toward zero; why not cost as IV; COVID; bourbon controls; beer/border; "pure alcohol" | `12`, `13` |
 | A2 | Assumptions behind the simulations | | `09`, `13` |
-| A3 | How we used AI, and how we checked it | three review rounds | `review_log.md` |
+| A3 | Sources | data (Iowa Liquor Sales, Census trade API), law (Iowa Code §123.24, HF 830), tariff actions (USTR 2019, EOs 14257/14326), research (Seim & Waldfogel 2013, Public Health Scotland 2023) | `literature.md`, `data_notes.md` |
+| A4 | How we used AI, and how we checked it | three review rounds | `review_log.md` |
 
 ## Q&A prep (everyone)
 The likely questions from review 3 are on backup slide A1, with answers. Two more:

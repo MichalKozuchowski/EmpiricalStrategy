@@ -42,7 +42,7 @@ pres.defineSlideMaster({
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 1.05, fontFace: THEME.headFontFace,
         fontSize: 30, bold: true, color: C.text2, align: "left", valign: "top", margin: 0 }, text: "" } },
-    { text: { text: "Iowa liquor  |  MGT 634 final project", options: { x: M, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: HEX.accent5, margin: 0 } } },
+    { text: { text: "Iowa liquor  |  MGT 634 final project", options: { x: M, y: 7.05, w: 2.75, h: 0.3, fontSize: 10, color: HEX.accent5, margin: 0 } } },
   ],
   slideNumber: { x: W - M - 0.6, y: 7.05, w: 0.6, h: 0.3, fontSize: 10, color: HEX.accent5, align: "right" },
 });
@@ -76,6 +76,11 @@ function bullets(s, items, x, y, w, h, size = 15) {
   s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } })),
             { x, y, w, h, fontSize: size, color: C.text1, valign: "top", paraSpaceAfter: 8, margin: 0, isTextBox: true });
 }
+// small source line on the footer row (between the footer label and the slide number)
+function src(s, txt, dark = false) {
+  s.addText("Source: " + txt, { x: 3.45, y: 7.05, w: W - M - 0.75 - 3.45, h: 0.3, fontSize: 9, color: dark ? C.background2 : C.accent5,
+                                 margin: 0, valign: "middle", isTextBox: true, objectName: "source" });
+}
 function caption(s, txt, x, y, w) {
   s.addText(txt, { x, y, w, h: 0.35, fontSize: 11, italic: true, color: C.accent5, margin: 0, isTextBox: true });
 }
@@ -106,6 +111,7 @@ section("Question");
 // 2. setting + question
 {
   const s = content("Iowa buys every bottle and resells it to stores at cost + 50%");
+  src(s, "Iowa Code §123.24(2) (2026); Iowa Dept. of Revenue, Iowa Liquor Sales open data; Iowa House File 830 (2025)");
   const boxes = [["Suppliers", "Diageo, Sazerac, Pernod, Bacardi...\nset their price"],
                  ["Iowa (the state)", "only wholesaler\nprice = supplier price + 50%, same in every town"],
                  ["~2,200 stores", "groceries, liquor and convenience stores add their own markup"],
@@ -135,6 +141,7 @@ section("Question");
 // 3. answer up front
 {
   const s = content("The answer up front");
+  src(s, "Our estimates from Iowa Liquor Sales (Iowa Dept. of Revenue) and U.S. Census import data; Iowa Code §123.24(2)(b); HF 830 (2025)");
   const cw = 3.85, g = 0.38, y = 1.45, h = 2.75;
   statCard(s, M, y, cw, h, "Below", "the revenue-maximizing markup. Buyers barely react to price, so each extra 10 points of markup would add about $26M a year", C.accent2, 40);
   statCard(s, M + cw + g, y, cw, h, "$27–53M", "a year would go to suppliers, not the state, under the minimum-price bill as written", C.accent2, 40);
@@ -153,6 +160,7 @@ section("Question");
 section("Data and methods");
 {
   const s = content("Data: every bottle Iowa sold to stores, 2018–2026");
+  src(s, "Iowa Dept. of Revenue, Iowa Liquor Sales (open data, CC BY 4.0), 2018–2026; our cleaning and counts");
   const cw = 2.85, g = 0.3, y = 1.55, h = 1.45;
   // descriptives.md: bottles 2018-2026 = 261.6M; items.parquet 12,374; state margin 2025 = $141.7M
   statCard(s, M, y, cw, h, "262M", "bottles in 22M orders", C.accent2, 30);
@@ -183,6 +191,7 @@ section("Data and methods");
 section("Tariffs");
 {
   const s = content("The 2019 tariff raised single-malt prices about 5%");
+  src(s, "Our estimates, Iowa Liquor Sales; tariff: USTR Section 301 action (Airbus dispute), from Oct 18 2019; first Iowa COVID case Mar 8 2020");
   const iw = 8.3;
   s.addImage({ path: FIG("fig_tariff2019_monthly.png"), x: M, y: 1.45, w: iw, h: iw / (9 / 4.2), altText: "Monthly gap between single-malt Scotch and other whisky prices in Iowa" });
   caption(s, "Gap between single-malt Scotch and other whiskies, same product each month, weighted by sales. Bars: 95% range", M, 1.5 + iw / (9 / 4.2), iw);
@@ -200,6 +209,7 @@ section("Tariffs");
 // 6. pass-through
 {
   const s = content("Half the 2019 tariff reached Iowa, then Iowa added 50%");
+  src(s, "U.S. Census Bureau, International Trade API (HS 2208.30.30, 2208.70.00); Iowa Liquor Sales; our estimates");
   // customs_passthrough.md: duty $3.43, supplier cost +$1.55, Iowa price +$2.32, state margin +$0.77 per 750 ml 86-proof bottle
   s.addChart(pres.charts.BAR, [{ name: "$ per bottle", labels: ["Tariff paid at the border", "Rise in Iowa's supplier price", "Rise in Iowa's price (+50%)", "of which: extra for the state"],
                                  values: [3.43, 1.55, 2.32, 0.77] }],
@@ -223,6 +233,7 @@ section("Tariffs");
 // 7. 2025
 {
   const s = content("2025–26: 10–15% tariffs, and no change in Iowa prices");
+  src(s, "Our estimates, Iowa Liquor Sales; tariff dates: Executive Orders 14257 (Apr 2025) and 14326 (Aug 2025), Section 122/301 actions (2026)");
   s.addImage({ path: FIG("fig_tariff2025_event_study.png"), x: M, y: 1.45, w: 12.1, h: 12.1 / 2.935, altText: "Event study of 2025-26 tariffs" });
   const y = 5.7, cw = (W - 2 * M - 2 * 0.3) / 3;
   card(s, M, y, cw, 1.2, "Flat", "−1.6% to +0.9% across all 5 tariff changes, vs about +6% if fully passed on");
@@ -237,6 +248,7 @@ section("Tariffs");
 section("Is 50% right?");
 {
   const s = content("How much do Iowa buyers react to price? Not much");
+  src(s, "Our estimates, Iowa Liquor Sales; Pennsylvania: Seim & Waldfogel, American Economic Review (2013)");
   const iw = 9.0;
   s.addImage({ path: FIG("fig_elasticity_summary.png"), x: M, y: 1.4, w: iw, h: iw / (10 / 4.4), altText: "Elasticity estimates compared with -3" });
   const x2 = M + iw + 0.3, cw = W - x2 - M;
@@ -255,6 +267,7 @@ section("Is 50% right?");
 // 9. the markup arithmetic
 {
   const s = content("At these reactions, 50% is far below the revenue maximum");
+  src(s, "Inverse-elasticity (Lerner) rule; Seim & Waldfogel, American Economic Review 103(2), 2013; our simulation");
   const iw = 7.0;
   s.addImage({ path: FIG("fig_markup_arithmetic.png"), x: M, y: 1.4, w: iw, h: iw / 2, altText: "Revenue-maximizing markup against elasticity" });
   caption(s, "Textbook rule: markup that brings in the most revenue = 1 ÷ (reaction − 1)", M, 1.45 + iw / 2, iw);
@@ -280,6 +293,7 @@ section("Is 50% right?");
 // 10. what didn't work
 {
   const s = content("What didn't work, and what we learned from it");
+  src(s, "Our estimates, Iowa Liquor Sales; nested logit as in class 19 (MGT 634)");
   const cw = (W - 2 * M - 0.4) / 2;
   card(s, M, 1.5, cw, 2.0, "Which bottles substitute for which? (nested logit)",
        "We tried to measure whether a buyer who skips Smirnoff picks another vodka or a rum. The estimates came out impossible (a price increase that raises sales). " +
@@ -302,6 +316,7 @@ section("Is 50% right?");
 section("Policy");
 {
   const s = content("A minimum price (bill HF 830) would hit cheap big bottles");
+  src(s, "Iowa House File 830 (2025), bill text; Public Health Scotland, MUP final evaluation (2023); our simulation");
   // counterfactuals.md incidence table (elasticity -0.63, sigma 0.5, M 2x)
   s.addChart(pres.charts.BAR, [
       { name: "price change %", labels: ["Cheapest quarter", "2nd", "3rd", "Priciest quarter"], values: [64.4, 0, 0, 0] },
@@ -324,6 +339,7 @@ section("Policy");
 // 12. who gets the money
 {
   const s = content("HF 830's money goes to suppliers, unless the law stops them");
+  src(s, "Iowa House File 830 (2025), bill text; our simulation; border losses assumed, not estimated");
   const iw = 8.0;
   s.addImage({ path: FIG("fig_hf830_who_gets_money.png"), x: M, y: 1.5, w: iw, h: iw / (9 / 5.2), altText: "State vs supplier gains under HF 830 and the alcohol markup" });
   const x2 = M + iw + 0.35;
@@ -340,6 +356,7 @@ section("Policy");
 // 13. alcohol markup
 {
   const s = content("A cheaper fix: tilt the markup toward strong, cheap liquor");
+  src(s, "Iowa Code §123.24(2)(b) (2026); our simulation from Iowa Liquor Sales");
   const iw = 7.0;
   s.addImage({ path: FIG("fig_who_pays_tiers.png"), x: M, y: 1.45, w: iw, h: iw / 2, altText: "Price change by price tier under HF 830 and an alcohol-content markup" });
   caption(s, "Central case. Alcohol-content markup = about $18 per liter of pure alcohol instead of 50%", M, 1.5 + iw / 2, iw);
@@ -358,6 +375,7 @@ section("Policy");
 section("Conclusion");
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: sectionNow });
+  src(s, "Iowa Code §123.24(2) (2026); HF 830 (2025); our estimates (slides 6–13)", true);
   s.addText("What Iowa should do, and what it costs", { x: M, y: 0.45, w: 12, h: 0.9, fontFace: THEME.headFontFace, fontSize: 34, bold: true, color: C.background1, margin: 0, isTextBox: true });
   const recs = [["State agency (ABD): keep the 50% average", "If the goal is less drinking, tilt markups toward strong, cheap liquor. Cost: about $36M a year from buyers of the cheapest bottles"],
                 ["Legislature: if it wants revenue, raise the cap", "Each 10 points of markup adds about $26M a year, paid almost entirely by buyers; drinking falls only about 1%"],
@@ -386,6 +404,7 @@ section("Conclusion");
 section("Appendix");
 {
   const s = content("Appendix: likely questions");
+  src(s, "Our estimates; Iowa Liquor Sales; HF 830 (2025)");
   const qa = [["Isn't your elasticity biased toward zero?", "Probably somewhat (suppliers time increases, stores stock up). The tariff-based estimate is −0.83 but wide (−2.6 to +1.0; one unweighted version reaches −3.2). Only the far edge of the noisiest estimate gets to −3"],
               ["Why not use supplier cost as the instrument?", "Iowa's price is exactly 1.5 × cost, so that 'first stage' is an identity and just repeats the plain regression. The tariff is the part of cost that moved for an outside reason"],
               ["The single-malt step comes in Feb 2020: COVID?", "No: Iowa's first case was Mar 8 2020, and the gap is already +4.7% in Feb. It lags the tariff because stores sold old stock first"],
@@ -398,6 +417,7 @@ section("Appendix");
 }
 {
   const s = content("Appendix: assumptions behind the simulations");
+  src(s, "Our simulation; HF 830 (2025) bill text");
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 } } });
   const rows = [[hdr("Choice"), hdr("Value"), hdr("Why / robustness")],
     ["Demand", "Logit with spirit-type groups, log price, calibrated to the data", "Item elasticity −0.63 (05); fans at −0.4 and −0.93/−1.0"],
@@ -411,6 +431,23 @@ section("Appendix");
   s.addTable(rows, { x: M, y: 1.45, w: W - 2 * M, colW: [2.9, 4.5, 4.73], fontSize: 13, color: HEX.dk1, border: { type: "solid", pt: 0.5, color: HEX.accent6 },
                      fill: { color: HEX.lt1 }, valign: "middle" });
   s.addNotes("Q&A backup (anyone). Source: code/09_counterfactuals.py, code/13_markup_policy.py.");
+}
+{
+  const s = content("Appendix: sources");
+  const refs = [
+    ["Data", "Iowa Department of Revenue, Iowa Liquor Sales, 2018–2026 (open data, CC BY 4.0; catalog.data.gov, \"Iowa Liquor Sales\")"],
+    ["Data", "U.S. Census Bureau, International Trade API, imports by HS code 2208.30.30 and 2208.70.00 (api.census.gov)"],
+    ["Law", "Iowa Code §123.24(2), 2026 Code (legis.iowa.gov/docs/code/123.24.pdf)"],
+    ["Law", "Iowa House File 830 (91st General Assembly, 2025), minimum unit price (legis.iowa.gov/docs/publications/LGI/91/HF830.pdf)"],
+    ["Tariffs", "USTR, Section 301 action in the large civil aircraft (Airbus) dispute, effective Oct 18 2019; suspended Mar 2021"],
+    ["Tariffs", "Executive Orders 14257 (Apr 2 2025) and 14326 (Jul 31 2025); Section 122 (Feb 2026) and Section 301 (Jul 2026) actions"],
+    ["Research", "Seim, K. & Waldfogel, J. (2013). Public monopoly and economic efficiency: evidence from the Pennsylvania Liquor Control Board's entry decisions. American Economic Review 103(2): 831–862"],
+    ["Research", "Public Health Scotland (2023). Evaluating the impact of minimum unit pricing for alcohol in Scotland: a synthesis of the evidence"],
+    ["Methods", "MGT 634 class notes: event studies (class 14), instrumental variables (class 15), logit and nested logit demand (classes 18–20)"]];
+  const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 } } });
+  s.addTable([[hdr("Type"), hdr("Source")]].concat(refs), { x: M, y: 1.4, w: W - 2 * M, colW: [1.4, W - 2 * M - 1.4], fontSize: 12, color: HEX.dk1,
+               border: { type: "solid", pt: 0.5, color: HEX.accent6 }, fill: { color: HEX.lt1 }, valign: "middle", rowH: 0.5 });
+  s.addNotes("Q&A backup (anyone). Full source list. Code, outputs and every number's origin are in the project folder (README.md, output/*.md).");
 }
 {
   const s = content("Appendix: how we used AI, and how we checked it");

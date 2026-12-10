@@ -69,5 +69,5 @@ Only step 11 needs the Census API key (env `CENSUS_API_KEY` or `census_api_key.t
 code/     01-14 numbered steps; econ.py (fast exact FE + 2SLS); nests.py (spirit-type nests, country of origin)
 docs/     project_plan.md, data_notes.md (verified facts + results), literature.md, review_log.md (three reviews), slides_outline.md
 output/   results (.md) and figures (.png)
-slides/   Iowa_Liquor_Final.pptx (the deck, 14 slides + 3 backup) and build_deck.js (rebuilds it from output/; needs node + pptxgenjs)
+slides/   Iowa_Liquor_Final.pptx (the deck, 14 slides + 4 backup, with source lines and a sources slide) and build_deck.js (rebuilds it from output/; needs node + pptxgenjs)
 ```
